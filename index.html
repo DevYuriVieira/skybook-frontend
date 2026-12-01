@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0D1B2D" />
+    <title>Skybook — Beyond the Destination</title>
+    <meta
+      name="description"
+      content="Discover curated global destinations, compare aircraft cabins in interactive 3D, and plan seamless journeys with Skybook."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Skybook — Beyond the Destination" />
+    <meta
+      property="og:description"
+      content="Editorial flight booking & interactive 3D Airbus A380 and Boeing 777 cabin explorer across 20 global hubs."
+    />
+    <meta property="og:image" content="/images/hero-tokyo-1280.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skybook — Beyond the Destination" />
+    <meta
+      name="twitter:description"
+      content="Explore 20 global destinations and inspect cabins & window views in interactive 3D."
+    />
+    <meta name="twitter:image" content="/images/hero-tokyo-1280.webp" />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('skybook_theme');
+          var dark =
+            pref === 'dark' ||
+            ((!pref || pref === 'system') &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var mode = dark ? 'dark' : 'light';
+          document.documentElement.dataset.theme = mode;
+          document.documentElement.style.colorScheme = mode;
+        } catch (e) {}
+      })();
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/icon.svg"
+    />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
