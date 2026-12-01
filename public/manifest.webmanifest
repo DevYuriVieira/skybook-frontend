@@ -1,0 +1,17 @@
+{
+  "name": "Skybook — Beyond the Destination",
+  "short_name": "Skybook",
+  "description": "Editorial global destination discovery, interactive 3D Airbus A380 & Boeing 777 cabin explorer, and seamless digital boarding passes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D1B2D",
+  "theme_color": "#0D1B2D",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="40" y1="24" x2="472" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#142944" />
+      <stop offset="55%" stop-color="#0D1B2D" />
+      <stop offset="100%" stop-color="#07101D" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="60" y1="60" x2="452" y2="452" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBD4A7" />
+      <stop offset="55%" stop-color="#C98A5B" />
+      <stop offset="100%" stop-color="#8D5B34" />
+    </linearGradient>
+    <linearGradient id="wingLight" x1="120" y1="120" x2="390" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="100%" stop-color="#D7BC8D" />
+    </linearGradient>
+    <linearGradient id="wingCopper" x1="220" y1="120" x2="390" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7C995" />
+      <stop offset="52%" stop-color="#C2784D" />
+      <stop offset="100%" stop-color="#8B4D2E" />
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="14" />
+  <circle cx="256" cy="256" r="172" stroke="#D7BC8D" stroke-opacity="0.22" stroke-width="4" stroke-dasharray="10 12" />
+  <path d="M108 336 A164 164 0 0 1 258 106" stroke="#D7BC8D" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round" />
+  <path d="M388 124 L132 214 L212 256 L236 276 Z" fill="url(#wingLight)" />
+  <path d="M388 124 L298 380 L256 300 L236 276 Z" fill="url(#wingCopper)" />
+  <path d="M212 256 L146 324 L188 366 L256 300 Z" fill="#D7BC8D" fill-opacity="0.65" />
+  <circle cx="132" cy="364" r="9" fill="#FFF7E2" />
+</svg>
