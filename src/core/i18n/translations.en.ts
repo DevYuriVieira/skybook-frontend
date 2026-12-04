@@ -44,6 +44,7 @@ export const translationsEn = {
     destination: 'Destination',
     anywhere: 'Anywhere',
     departureDate: 'Departure Date',
+    returnDate: 'Return Date',
     cabinClass: 'Cabin Class',
     travelers: 'Travelers',
     searchFlights: 'Search Flights',

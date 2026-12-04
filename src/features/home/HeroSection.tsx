@@ -55,6 +55,7 @@ export function HeroSection() {
   const [origin, setOrigin] = useState('');
   const [destination, setDestination] = useState('HND');
   const [departureDate, setDepartureDate] = useState('');
+  const [returnDate, setReturnDate] = useState('');
   const [passengers, setPassengers] = useState(1);
   const [cabinClass, setCabinClass] = useState<CabinClass>('PREMIUM_ECONOMY');
 
@@ -98,6 +99,7 @@ export function HeroSection() {
     if (origin) params.set('origin', origin);
     if (destination) params.set('destination', destination);
     if (departureDate) params.set('departureDate', departureDate);
+    if (returnDate) params.set('returnDate', returnDate);
     params.set('passengers', String(passengers));
     params.set('cabinClass', cabinClass);
     navigate(`/flights?${params.toString()}`);
@@ -232,7 +234,24 @@ export function HeroSection() {
                 id="home-date"
                 type="date"
                 value={departureDate}
-                onChange={(e) => setDepartureDate(e.target.value)}
+                onChange={(e) => {
+                  const nextDate = e.target.value;
+                  setDepartureDate(nextDate);
+                  if (returnDate && nextDate && returnDate < nextDate) {
+                    setReturnDate('');
+                  }
+                }}
+              />
+            </FieldGroup>
+
+            <FieldGroup>
+              <Label htmlFor="home-return-date">{t.hero.returnDate}</Label>
+              <TextInput
+                id="home-return-date"
+                type="date"
+                min={departureDate || undefined}
+                value={returnDate}
+                onChange={(e) => setReturnDate(e.target.value)}
               />
             </FieldGroup>
 

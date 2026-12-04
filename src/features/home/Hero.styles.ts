@@ -344,22 +344,22 @@ export const IntegratedSearchBar = styled.form`
   box-shadow: ${({ theme }) => theme.shadows.elevated};
   padding: clamp(0.85rem, 1.8vw, 1.2rem) clamp(0.95rem, 2vw, 1.3rem);
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
-  gap: 0.85rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+  gap: 0.75rem;
   align-items: end;
 
-  @media (max-width: 1120px) {
+  @media (max-width: 1180px) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  @media (max-width: 720px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
 
     & > button[type='submit'] {
       grid-column: 1 / -1;
       width: 100%;
     }
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
   }
 
   @media (max-width: 400px) {

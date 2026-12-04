@@ -44,6 +44,7 @@ export const translationsPt = {
     destination: 'Destino',
     anywhere: 'Qualquer Destino',
     departureDate: 'Data de Partida',
+    returnDate: 'Data de Volta',
     cabinClass: 'Classe',
     travelers: 'Passageiros',
     searchFlights: 'Buscar Voos',
