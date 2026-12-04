@@ -25,6 +25,18 @@
 
 ---
 
+## Visual Preview
+
+<p align="center">
+  <img src="docs/screenshots/desktop-home.png" alt="Skybook Editorial Home (Desktop)" width="49%" />
+  <img src="docs/screenshots/desktop-cabin.png" alt="Skybook Interactive 3D A380-800 Cabin Explorer" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/mobile-home.png" alt="Skybook Responsive Mobile Home" width="260" />
+</p>
+
+---
+
 <a name="-english"></a>
 # 🇺🇸 English
 
