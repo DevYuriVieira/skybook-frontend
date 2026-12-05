@@ -69,7 +69,7 @@
 
 ### Part I: Vision, Catalog, Architecture & Client Domain
 - [1. Overview](#1-overview)
-- [2. Core Capabilities & 16 Global Hubs Matrix](#2-core-capabilities--16-global-hubs-matrix)
+- [2. Core Capabilities & 20 Global Hubs Matrix](#2-core-capabilities--20-global-hubs-matrix)
 - [3. System, State & Real-Time Architecture](#3-system-state--real-time-architecture)
 - [4. Feature-Driven Modular Architecture & Style Isolation](#4-feature-driven-modular-architecture--style-isolation)
 - [5. Domain & Client State Model](#5-domain--client-state-model)
@@ -104,7 +104,7 @@
 - [28. Roadmap & Author](#28-roadmap--author)
 - [29. Technical Appendix A — Procedural 3D Spec, Theme Tokens & WCAG Keyboard Matrix](#29-technical-appendix-a--procedural-3d-spec-theme-tokens--wcag-keyboard-matrix)
 - [30. Technical Appendix B — API Client Surface, Vite Config & Budget Enforcement](#30-technical-appendix-b--api-client-surface-vite-config--budget-enforcement)
-- [31. Technical Appendix C — Complete 32-Suite Vitest Catalog & 3 Playwright Specs](#31-technical-appendix-c--complete-32-suite-vitest-catalog--3-playwright-specs)
+- [31. Technical Appendix C — Complete 33-Suite Vitest Catalog & 3 Playwright Specs](#31-technical-appendix-c--complete-33-suite-vitest-catalog--3-playwright-specs)
 - [32. Technical Appendix D — Edge Blueprint (Dockerfile, Full Nginx, WebP & Anti-Flash Flow)](#32-technical-appendix-d--edge-blueprint-dockerfile-full-nginx-webp--anti-flash-flow)
 - [33. Technical Appendix E — HTTP Client Tracing, Composable Timeout & Anti-Flash Boot](#33-technical-appendix-e--http-client-tracing-composable-timeout--anti-flash-boot)
 - [34. Technical Appendix F — Design System Tokens (tokens.ts) & Headless WebP Media Pipeline](#34-technical-appendix-f--design-system-tokens-tokensts--headless-webp-media-pipeline)
@@ -121,7 +121,7 @@
 **Skybook Frontend** (*Beyond the Destination*) was engineered to break away from cluttered, spreadsheet-style airline booking portals. It unifies **editorial global destination discovery**, **smart itinerary comparison**, **interactive 3D/2D widebody cabin exploration**, and **real transactional booking workflows** inside a fast, bilingual, accessible Single Page Application.
 
 Three engineering principles anchor every frontend decision:
-- **Zero Trade-Off Between 3D Craft and Performance:** Both **Airbus A380-800 Prestige** and **Boeing 777-300ER Sovereign** are synthesized procedurally in Three.js inside a lazy-loaded `three` chunk — keeping the main entry bundle at **`84.83 KB` gzip** with zero multi-megabyte `.glb` downloads.
+- **Zero Trade-Off Between 3D Craft and Performance:** Both **Airbus A380-800 Prestige** and **Boeing 777-300ER Sovereign** are synthesized procedurally in Three.js inside a lazy-loaded `three` chunk — keeping the main entry bundle at **`98.67 KB` gzip** with zero multi-megabyte `.glb` downloads.
 - **Accessibility as a First-Class Requirement (WCAG 2.1 AA):** No traveler is blocked if they rely on keyboard navigation or lack WebGL hardware. `SeatDeckMap2D` provides full arrow-key traversal (`useRovingTabIndex`), dialogs enforce focus trapping (`useFocusTrap`), and any WebGL error degrades automatically to 2D without breaking the checkout flow.
 - **Script-Enforced Architectural Discipline (`check:arch`):** Hard limits of `< 500` lines per TypeScript/TSX file, **0 explicit `any` escapes**, main chunk `<= 120 KB` gzip, and optimized WebP library `<= 5.5 MB` are automatically verified in CI.
 
