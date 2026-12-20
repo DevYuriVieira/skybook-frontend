@@ -1,0 +1,38 @@
+# Standalone Frontend Dev: Bind Mount + Vite HMR Hot Reload + Compose Watch
+# Usage:
+#   docker compose -f docker-compose.dev.yml up --build
+#   # or with Compose Watch:
+#   docker compose -f docker-compose.dev.yml watch
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    container_name: skybook-frontend-dev
+    ports:
+      - "${FRONTEND_DEV_PORT:-5173}:5173"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      VITE_PROXY_TARGET: ${VITE_PROXY_TARGET:-http://host.docker.internal:8080}
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+    volumes:
+      # Bind mount local source while isolating container Linux node_modules
+      - .:/app
+      - /app/node_modules
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+        - action: sync
+          path: ./public
+          target: /app/public
+        - action: sync
+          path: ./index.html
+          target: /app/index.html
+        - action: rebuild
+          path: ./package.json
