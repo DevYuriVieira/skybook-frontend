@@ -525,8 +525,10 @@ skybook-frontend/
 │   ├── features/                         # 13 vertical product domains
 │   ├── shared/                           # components, hooks, theme, utils
 │   └── test/                             # setup.ts (Vitest + Testing Library)
+├── .dockerignore                         # Excludes node_modules, dist, .git and test outputs
 ├── .env.example
-├── Dockerfile                            # Multi-stage node:22-alpine -> nginx:1.27-alpine
+├── Dockerfile                            # Multi-stage node:22-alpine (dev Vite HMR + prod nginx:1.27)
+├── docker-compose.dev.yml                # Standalone dev container (Bind Mount + /app/node_modules + Compose Watch)
 ├── index.html                            # Fonts + pre-hydration anti-flash script
 ├── nginx.conf                            # Immutable cache, /api/ SSE proxy, 4 security headers
 ├── package.json
@@ -638,6 +640,11 @@ npm install
 # 2. Start local dev server (http://localhost:5173 with /api -> localhost:8080 proxy)
 npm run dev
 
+# 2b. Or run in Docker Dev mode (Bind Mount + Vite HMR + isolated /app/node_modules)
+docker compose -f docker-compose.dev.yml up --build
+# Or with Compose Watch:
+docker compose -f docker-compose.dev.yml watch
+
 # 3. Run all local quality gates
 npm run typecheck        # Strict TypeScript check (tsc --noEmit)
 npm test                 # Vitest suite (32 suites / 69 tests)
@@ -650,6 +657,8 @@ npm run optimize:images  # Responsive WebP optimization
 | Environment Variable | Local Default | Description |
 |---|---|---|
 | `VITE_API_BASE_URL` | `/api/v1` (or `http://localhost:8080/api/v1` via `.env.example`) | Base URL for Skybook Backend API |
+| `VITE_PROXY_TARGET` | `http://localhost:8080` (`http://backend:8080` in Docker Compose) | Dev proxy target for `/api` requests |
+| `CHOKIDAR_USEPOLLING` | `false` (`true` in Docker Dev on Windows) | Enables polling file watcher for reliable container hot reload |
 | `E2E_BASE_URL` | `http://localhost:5173` (managed by Playwright `webServer`) | Target URL for E2E specs |
 
 ---
@@ -865,14 +874,23 @@ export default defineConfig({
 
 ### 32.1 Multi-Stage [`Dockerfile`](Dockerfile)
 ```dockerfile
-FROM node:22-alpine AS builder
+# syntax=docker/dockerfile:1
+
+FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
+
+FROM deps AS dev
+COPY . .
+EXPOSE 5173
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+
+FROM deps AS builder
 COPY . .
 RUN npm run build
 
-FROM nginx:1.27-alpine
+FROM nginx:1.27-alpine AS prod
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 EXPOSE 80
@@ -1629,8 +1647,10 @@ skybook-frontend/
 │   ├── features/                         # 13 domínios verticais
 │   ├── shared/                           # components, hooks, theme, utils
 │   └── test/                             # setup.ts (Vitest + Testing Library)
+├── .dockerignore                         # Exclui node_modules, dist, .git e artefatos de teste
 ├── .env.example
-├── Dockerfile                            # Multi-stage node:22-alpine -> nginx:1.27-alpine
+├── Dockerfile                            # Multi-stage node:22-alpine (dev Vite HMR + prod nginx:1.27)
+├── docker-compose.dev.yml                # Container dev standalone (Bind Mount + /app/node_modules + Compose Watch)
 ├── index.html                            # Fontes + script anti-flash pré-hidratação
 ├── nginx.conf                            # Cache imutável, proxy SSE /api/, 4 headers defensivos
 ├── package.json
@@ -1751,6 +1771,11 @@ npm install
 # 2. Subir servidor de desenvolvimento (http://localhost:5173 com proxy /api -> localhost:8080)
 npm run dev
 
+# 2b. Ou rodar em Docker Dev (Bind Mount + Vite HMR + /app/node_modules isolado)
+docker compose -f docker-compose.dev.yml up --build
+# Ou com Compose Watch:
+docker compose -f docker-compose.dev.yml watch
+
 # 3. Executar todos os quality gates locais
 npm run typecheck        # Checagem estrita TypeScript (tsc --noEmit)
 npm test                 # Suíte Vitest (32 suítes / 69 testes)
@@ -1763,6 +1788,8 @@ npm run optimize:images  # Otimização responsiva WebP
 | Variável | Padrão Local | Descrição |
 |---|---|---|
 | `VITE_API_BASE_URL` | `/api/v1` (ou `http://localhost:8080/api/v1` via `.env.example`) | URL base da Skybook Backend API |
+| `VITE_PROXY_TARGET` | `http://localhost:8080` (`http://backend:8080` no Docker Compose) | Destino do proxy dev para requisições `/api` |
+| `CHOKIDAR_USEPOLLING` | `false` (`true` no Docker Dev no Windows) | Ativa polling no file watcher para hot reload confiável em container |
 | `E2E_BASE_URL` | `http://localhost:5173` (gerenciada pelo `webServer` do Playwright) | URL alvo para execução das specs E2E |
 
 ---
@@ -1978,14 +2005,23 @@ export default defineConfig({
 
 ### 32.1 Multi-Stage [`Dockerfile`](Dockerfile)
 ```dockerfile
-FROM node:22-alpine AS builder
+# syntax=docker/dockerfile:1
+
+FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
+
+FROM deps AS dev
+COPY . .
+EXPOSE 5173
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+
+FROM deps AS builder
 COPY . .
 RUN npm run build
 
-FROM nginx:1.27-alpine
+FROM nginx:1.27-alpine AS prod
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 EXPOSE 80
