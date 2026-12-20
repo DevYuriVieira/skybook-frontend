@@ -58,7 +58,7 @@
 | **Responsive & 2026 Foldables** | Verified via Playwright across **5 viewports** — Desktop (`1440×900`), Ultrawide (`2560×1080`), Mobile (`390×844`), Foldable Cover (`344×882`), and Foldable Inner (`717×512`) — with **0px horizontal overflow** and **CLS 0** |
 | **Architecture Gate (`check:arch`)** | [`scripts/check-budgets.mjs`](scripts/check-budgets.mjs): **`154` source files · `0` files &ge; 500 lines · `0` explicit `any` · `98.67 KB` main gzip chunk (limit `120 KB`) · `5.31 MB` optimized WebP (limit `5.5 MB`)** |
 | **Automated Testing** | **33 / 33 Vitest suites passing (`74 / 74` tests, `0` failures)** · `tsc --noEmit` (`0` errors) · `vite build` (`2,604` modules) · deterministic **Playwright E2E** (`webServer`) across 5 viewports (`0` runtime errors) |
-| **Edge Container & Security** | Multi-stage `node:22-alpine` &rarr; `nginx:1.27-alpine` with immutable `/assets/` caching, SSE-ready `/api/` reverse proxy, and **4 edge security headers** (`nosniff`, `DENY`, `Referrer-Policy`, `Permissions-Policy`) |
+| **Edge Container & Security** | Multi-stage `node:22-alpine` &rarr; non-root `nginxinc/nginx-unprivileged:1.27-alpine` (`:8080`) with immutable `/assets/` caching, SSE-ready `/api/` reverse proxy, `server_tokens off`, and **4 edge security headers** (`nosniff`, `DENY`, `Referrer-Policy`, `Permissions-Policy`) |
 
 ---
 
@@ -596,7 +596,7 @@ Verified Results (Typecheck + Build + Budgets + Vitest + Playwright):
 
 ```mermaid
 graph TD
-    Browser["Browser (Desktop / Mobile / Foldable)"] -->|"HTTP :80 / :3000"| Nginx["nginx:1.27-alpine (Gzip + 4 Security Headers)"]
+    Browser["Browser (Desktop / Mobile / Foldable)"] -->|"HTTP :8080 / :3000"| Nginx["nginx-unprivileged:1.27-alpine (Non-Root + Gzip + 4 Security Headers)"]
     Nginx -->|"/assets/* (1y immutable)"| Static["SPA Dist Bundle (84.83 KB gzip)"]
     Nginx -->|"/images/opt/* (30d cache)"| Media["WebP Library (3.85 MB)"]
     Nginx -->|"/api/* (proxy_buffering off, 360s)"| Backend["Skybook Backend (:8080 REST + SSE)"]
@@ -1166,7 +1166,7 @@ flowchart LR
 | **Responsividade & Dobráveis 2026** | Auditado via Playwright em **5 viewports** — Desktop (`1440×900`), Ultrawide (`2560×1080`), Mobile (`390×844`), Dobrável Fechado (`344×882`) e Dobrável Aberto (`717×512`) — com **0px de overflow horizontal** e **CLS 0** |
 | **Gate Arquitetural (`check:arch`)** | [`scripts/check-budgets.mjs`](scripts/check-budgets.mjs): **`154` arquivos em `src/` · `0` arquivos &ge; 500 linhas · `0` escapes `any` · `98.67 KB` chunk principal gzip (limite `120 KB`) · `5.31 MB` WebP otimizado (limite `5.5 MB`)** |
 | **Testes Automatizados** | **33 / 33 suítes Vitest aprovadas (`74 / 74` testes, `0` falhas)** · `tsc --noEmit` (`0` erros) · `vite build` (`2.604` módulos) · **Playwright E2E** determinístico com `webServer` em 5 viewports (`0` erros de runtime) |
-| **Edge Container & Segurança** | Multi-stage `node:22-alpine` &rarr; `nginx:1.27-alpine` com cache imutável `/assets/`, proxy reverso SSE em `/api/` e **4 headers defensivos** (`nosniff`, `DENY`, `Referrer-Policy`, `Permissions-Policy`) |
+| **Edge Container & Segurança** | Multi-stage `node:22-alpine` &rarr; `nginxinc/nginx-unprivileged:1.27-alpine` não-root (`:8080`) com cache imutável `/assets/`, proxy reverso SSE em `/api/`, `server_tokens off` e **4 headers defensivos** (`nosniff`, `DENY`, `Referrer-Policy`, `Permissions-Policy`) |
 
 ---
 
@@ -1724,7 +1724,7 @@ O script [`scripts/check-budgets.mjs`](scripts/check-budgets.mjs) falha o build 
 
 ```mermaid
 graph TD
-    Browser["Navegador (Desktop / Mobile / Dobrável)"] -->|"HTTP :80 / :3000"| Nginx["nginx:1.27-alpine (Gzip + 4 Security Headers)"]
+    Browser["Navegador (Desktop / Mobile / Dobrável)"] -->|"HTTP :8080 / :3000"| Nginx["nginx-unprivileged:1.27-alpine (Non-Root + Gzip + 4 Security Headers)"]
     Nginx -->|"/assets/* (1y immutable)"| Static["SPA Dist Bundle (84.83 KB gzip)"]
     Nginx -->|"/images/opt/* (30d cache)"| Media["WebP Library (3.85 MB)"]
     Nginx -->|"/api/* (proxy_buffering off, 360s)"| Backend["Skybook Backend (:8080 REST + SSE)"]
